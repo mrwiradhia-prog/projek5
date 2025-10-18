@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Komputer Sejahtera</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+            color: #f5f5f5;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(90deg, #222, #111);
+            color: #d4af37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #111;
+            padding: 12px;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .container {
+            display: flex;
+            margin: 40px auto;
+            max-width: 1200px;
+            gap: 30px;
+        }
+
+        .sidebar {
+            flex: 1;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .sidebar h3 {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar li:hover {
+            color: #d4af37;
+            transform: translateX(5px);
+        }
+
+        .content {
+            flex: 3;
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        h2 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .catalog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: #111;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product-card h3 {
+            margin: 10px 0;
+            color: #d4af37;
+        }
+
+        .product-card button {
+            background: #d4af37;
+            color: #111;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .product-card button:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: #d4af37;
+            border-top: 2px solid #d4af37;
+            margin-top: 40px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Toko Komputer Sejahtera</h1>
+        <p>Katalog Produk Premium dengan Teknologi Terkini</p>
+    </header>
+
+    <nav>
+        <a href="#">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#">Promo</a>
+        <a href="#">Tentang Kami</a>
+        <a href="#">Kontak</a>
+    </nav>
+
+    <div class="container fade-in">
+        <div class="sidebar">
+            <h3>Kategori</h3>
+            <ul>
+                <li onclick="scrollToProduct('mouse')">Elektronik</li>
+                <li onclick="scrollToProduct('keyboard')">Komponen Komputer</li>
+                <li onclick="scrollToProduct('mouse')">Gaming Gear</li>
+                <li onclick="scrollToProduct('monitor')">Monitor</li>
+                <li onclick="scrollToProduct('gpu')">GPU & Hardware</li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <h2>Tentang Kami</h2>
+            <p>Toko Komputer Sejahtera adalah pusat perangkat komputer terpercaya yang menyediakan produk premium dengan harga terbaik. Kami berkomitmen memberikan pengalaman belanja modern dengan layanan berkualitas tinggi dan produk bergaransi resmi.</p>
+        </div>
+    </div>
+
+    <div class="container fade-in" id="produk">
+        <div class="content">
+            <h2>Kategori Pilihan</h2>
+            <div class="catalog-container">
+                <div class="product-card" id="mouse">
+                    <img src="/asset/mouse.jpg" alt="Mouse">
+                    <h3>Mouse Logitech G Pro</h3>
+                    <p>Mouse gaming wireless presisi tinggi dengan sensor HERO 25K.</p>
+                    <button>Detail</button>
+                </div>
+
+                <div class="product-card" id="monitor">
+                    <img src="/asset/monitor.jpg" alt="Monitor">
+                    <h3>Monitor MSI MPG 321URX QD-OLED"</h3>
+                    <p>Monitor gaming 240Hz QHD untuk pengalaman visual terbaik.</p>
+                    <button>Detail</button>
+                </div>
+
+                <div class="product-card" id="keyboard">
+                    <img src="/asset/keyboard.jpg" alt="Keyboard">
+                    <h3>Keyboard Logitech G Pro X</h3>
+                    <p>Switch blue clicky, lampu RGB dinamis, dan build premium.</p>
+                    <button>Detail</button>
+                </div>
+
+                <div class="product-card" id="case">
+                    <img src="/asset/case.jpg" alt="Casing">
+                    <h3>Casing Cougar Panzer Max Full Tower</h3>
+                    <p>Casing paling favorit minimalis dengan panel tempered glass dan airflow optimal.</p>
+                    <button>Detail</button>
+                </div>
+
+                <div class="product-card" id="ram">
+                    <img src="/asset/ram.jpg" alt="RAM">
+                    <h3>RAM Corsair Vengeance 32GB</h3>
+                    <p>Kecepatan tinggi DDR5 5600MHz, cocok untuk gaming berat.</p>
+                    <button>Detail</button>
+                </div>
+
+                <div class="product-card" id="gpu">
+                    <img src="/asset/gpu.jpg" alt="GPU RTX 4080 ti">
+                    <h3>GPU RTX 4080 ti</h3>
+                    <p>Generasi terbaru dari NVIDIA, performa tinggi untuk rendering dan gaming 4K.</p>
+                    <button>Detail</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Toko Komputer Sejahtera. Semua Hak Dilindungi.
+    </footer>
+
+    <script>
+        const fadeElements = document.querySelectorAll('.fade-in');
+        function handleScroll() {
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+
+        function scrollToProduct(productId) {
+            const element = document.getElementById(productId);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+    </script>
+</body>
+</html>
